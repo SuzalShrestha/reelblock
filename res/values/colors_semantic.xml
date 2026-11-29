@@ -26,10 +26,34 @@
     <color name="hero_problem_fg">@color/on_error_container</color>
     <color name="hero_problem_badge">@color/error</color>
     <color name="hero_problem_badge_icon">@color/on_error</color>
+    <!-- Pip, the mascot. One body colour and one face colour per hero state, so the character always
+         sits on its own hero colour with enough contrast. tools/check_contrast.py checks every pair. -->
+    <color name="mascot_on_body">@color/primary</color>
+    <color name="mascot_on_eye">@color/on_primary</color>
+    <color name="mascot_paused_body">@color/warning</color>
+    <color name="mascot_paused_eye">@color/on_warning</color>
+    <color name="mascot_off_body">@color/outline</color>
+    <color name="mascot_off_eye">@color/bg_card</color>
+    <color name="mascot_alert_body">@color/error</color>
+    <color name="mascot_alert_eye">@color/on_error</color>
+    <!-- Streak card: the flame and the day count. -->
+    <color name="streak_icon">@color/warning</color>
+    <color name="streak_icon_bg">@color/warning_container</color>
+    <!-- Milestones: a filled circle when reached, an outlined one when not. -->
+    <color name="badge_earned_bg">@color/primary</color>
+    <color name="badge_earned_fg">@color/on_primary</color>
+    <color name="badge_locked_edge">@color/outline</color>
+    <color name="badge_locked_fg">@color/text_secondary</color>
+    <!-- Progress to the next milestone. -->
+    <color name="progress_track">@color/surface_container_highest</color>
+    <color name="progress_fill">@color/primary</color>
     <!-- Week chart. Bars need 3:1 against the card. -->
-    <color name="chart_bar">@color/outline</color>
+    <color name="chart_bar">@color/on_secondary_container</color>
     <color name="chart_bar_today">@color/primary</color>
+    <color name="chart_bar_label">@color/text_secondary</color>
     <color name="chart_empty">@color/outline</color>
+    <!-- The faint full-height track behind each bar. Decoration: it carries no information on its own. -->
+    <color name="chart_track">@color/surface_container</color>
     <!-- Page dots: the current page is wider and primary; the others still need 3:1 to be seen. -->
     <color name="indicator_active">@color/primary</color>
     <color name="indicator_inactive">@color/outline</color>

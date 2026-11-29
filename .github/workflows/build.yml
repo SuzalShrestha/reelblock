@@ -22,6 +22,8 @@ jobs:
           [ "$(grep -c 'packageNames' res/xml/accessibility.xml)" = 1 ]
           grep -q 'android:packageNames="com.instagram.android"' res/xml/accessibility.xml
       - run: NO_INSTALL=1 ./build.sh
+      - name: Streak and milestone logic
+        run: tools/check_logic.sh
       - name: No permissions, size
         run: |
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)

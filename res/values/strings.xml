@@ -58,12 +58,12 @@
     <!-- Home: status hero -->
     <string name="hero_on_title">Reels are blocked</string>
     <string name="hero_on_no_instagram">Instagram is not on this phone yet. When you install it, Reels will close.</string>
-    <string name="hero_on_body">When Reels opens in Instagram, Reel Block takes you back. Everything else works as usual.</string>
+    <string name="hero_on_body">Your feed, Stories and messages still work.</string>
     <string name="hero_paused_title">Reels are paused</string>
     <string name="hero_paused_until">Reels open as normal until %1$s. Then blocking turns back on by itself.</string>
-    <string name="hero_paused_body">Reels open as normal until you turn blocking back on.</string>
+    <string name="hero_paused_body">Reels open as normal until you turn blocking on.</string>
     <string name="hero_off_title">Reel Block is off</string>
-    <string name="hero_off_body">Turn it on once in Android settings. Then it works in the background.</string>
+    <string name="hero_off_body">Turn it on once. Then it works in the background.</string>
     <string name="hero_stopped_title">Android stopped Reel Block</string>
     <string name="hero_stopped_body">Settings still show it as on, but it isn’t running. This can happen when you clear recent apps or when battery saving is strict. Turn Reel Block off and on again.</string>
     <string name="hero_changed_title">Instagram has changed</string>
@@ -74,17 +74,47 @@
     <string name="get_update">Get the newest version</string>
     <string name="report">Let us know</string>
 
-    <!-- Home: this week -->
-    <string name="week_title">This week</string>
-    <plurals name="week_count">
-        <item quantity="one">Reel closed</item>
-        <item quantity="other">Reels closed</item>
+    <!-- Home: the state word under Pip -->
+    <string name="chip_on">Guarding</string>
+    <string name="chip_paused">Asleep</string>
+    <string name="chip_off">Not set up</string>
+    <string name="chip_problem">Needs a fix</string>
+
+    <!-- Home: streak. Days of blocking since the last pause. -->
+    <plurals name="streak_label">
+        <item quantity="one">day of blocking</item>
+        <item quantity="other">days of blocking</item>
     </plurals>
-    <string name="today_count">Today %1$s</string>
+    <string name="streak_next">Next: a %2$d-day run. %1$d to go.</string>
+    <string name="streak_top">Longest run in the list. Keep it on.</string>
+    <string name="streak_read">%1$d %2$s, with no pause.</string>
+
+    <!-- Home: the three numbers -->
+    <string name="stat_today">Today</string>
+    <string name="stat_week">This week</string>
+    <string name="stat_time">Time saved</string>
+    <string name="time_min">%1$s min</string>
+    <string name="time_hr">%1$s h</string>
+    <string name="stat_read">%1$s %2$s</string>
+
+    <!-- Home: milestones on the all-time count -->
+    <string name="milestones_title">Milestones</string>
+    <plurals name="milestone_next">
+        <item quantity="one">Next: %2$s Reel closed. %1$s to go.</item>
+        <item quantity="other">Next: %2$s Reels closed. %1$s to go.</item>
+    </plurals>
+    <string name="milestone_all">Every milestone passed. Nothing left to catch.</string>
+    <string name="milestone_1k" translatable="false">1K</string>
+    <string name="milestone_read">%1$d of %2$d milestones passed.</string>
+    <string name="celebrate">%1$s Reels closed. Nice.</string>
+
+    <!-- Home: this week -->
+    <string name="week_title">Last 7 days</string>
     <string name="total_count">All time %1$s</string>
     <string name="stats_separator" translatable="false">" · "</string>
     <string name="empty_title">Nothing closed yet</string>
     <string name="empty_body">Open Instagram and tap Reels to try it. The count stays on this phone.</string>
+    <string name="week_estimate">About %1$d seconds per Reel.</string>
     <plurals name="chart_day">
         <item quantity="one">%1$s: %2$d Reel</item>
         <item quantity="other">%1$s: %2$d Reels</item>

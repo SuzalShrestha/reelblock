@@ -50,20 +50,36 @@
         <item name="android:orientation">vertical</item>
         <item name="android:padding">@dimen/space_5</item>
         <item name="android:background">@drawable/bg_card</item>
+        <item name="android:clipToPadding">false</item>
     </style>
 
     <!-- Status hero: the one big card that says what is happening. -->
     <style name="Hero" parent="Card">
         <item name="android:layout_marginTop">@dimen/space_4</item>
-        <item name="android:padding">@dimen/space_6</item>
+        <item name="android:paddingStart">@dimen/space_6</item>
+        <item name="android:paddingEnd">@dimen/space_6</item>
+        <item name="android:paddingTop">@dimen/space_5</item>
+        <item name="android:paddingBottom">@dimen/space_5</item>
+        <item name="android:gravity">center_horizontal</item>
         <item name="android:background">@drawable/bg_hero</item>
     </style>
-    <style name="HeroBadge">
-        <item name="android:layout_width">@dimen/badge_hero</item>
-        <item name="android:layout_height">@dimen/badge_hero</item>
-        <item name="android:padding">@dimen/space_4</item>
-        <item name="android:layout_marginTop">@dimen/space_0</item>
-        <item name="android:background">@drawable/bg_badge</item>
+    <!-- Pip in the hero. The drawable changes with the state; Mascot.java makes it breathe and blink. -->
+    <style name="MascotHero">
+        <item name="android:layout_width">@dimen/mascot</item>
+        <item name="android:layout_height">@dimen/mascot</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <!-- Short state word under Pip: "Guarding", "Paused", "Needs a fix". -->
+    <style name="Chip" parent="Text.LabelLarge">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_2</item>
+        <item name="android:paddingStart">@dimen/space_3</item>
+        <item name="android:paddingEnd">@dimen/space_3</item>
+        <item name="android:paddingTop">@dimen/space_1</item>
+        <item name="android:paddingBottom">@dimen/space_1</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:drawablePadding">@dimen/space_1</item>
         <item name="android:importantForAccessibility">no</item>
     </style>
 
@@ -168,6 +184,20 @@
         <item name="android:layout_marginEnd">@dimen/space_3</item>
         <item name="android:importantForAccessibility">no</item>
     </style>
+    <!-- A bullet whose icon sits in a tonal circle: used for the three promises on the welcome page. -->
+    <style name="BulletIcon.Tonal">
+        <item name="android:layout_width">@dimen/badge_list</item>
+        <item name="android:layout_height">@dimen/badge_list</item>
+        <item name="android:padding">@dimen/space_2</item>
+        <item name="android:layout_marginEnd">@dimen/space_4</item>
+        <item name="android:background">@drawable/bg_badge</item>
+        <item name="android:backgroundTint">@color/secondary_container</item>
+        <item name="android:tint">@color/on_secondary_container</item>
+    </style>
+    <style name="Bullet.Wide">
+        <item name="android:layout_marginTop">@dimen/space_4</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
     <style name="BulletText" parent="Text.BodyLarge">
         <item name="android:layout_width">@dimen/space_0</item>
         <item name="android:layout_height">wrap_content</item>
@@ -257,5 +287,97 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">@dimen/space_3</item>
+    </style>
+
+    <!-- Card header: a small tinted icon, then the card title. -->
+    <style name="CardHead">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+    <style name="CardHeadIcon">
+        <item name="android:layout_width">@dimen/badge_list</item>
+        <item name="android:layout_height">@dimen/badge_list</item>
+        <item name="android:padding">@dimen/space_2</item>
+        <item name="android:layout_marginEnd">@dimen/space_3</item>
+        <item name="android:background">@drawable/bg_badge</item>
+        <item name="android:backgroundTint">@color/secondary_container</item>
+        <item name="android:tint">@color/on_secondary_container</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="CardTitle" parent="Text.TitleLarge">
+        <item name="android:layout_width">@dimen/space_0</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+
+    <!-- Three number tiles in one row: today, this week, time not spent. -->
+    <style name="StatRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_3</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:baselineAligned">false</item>
+    </style>
+    <style name="StatTile">
+        <item name="android:layout_width">@dimen/space_0</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">@dimen/space_2</item>
+        <item name="android:paddingEnd">@dimen/space_2</item>
+        <item name="android:paddingTop">@dimen/space_4</item>
+        <item name="android:paddingBottom">@dimen/space_4</item>
+        <item name="android:background">@drawable/bg_stat</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="StatValue" parent="Text.HeadlineSmall.Emphasized">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+    <style name="StatLabel" parent="Text.LabelMedium">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_0_5</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- Streak: the flame, the number of days, and one line that says what the number means. -->
+    <style name="StreakNumber" parent="Text.DisplaySmall.Emphasized">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <!-- Milestones: one circle per step, filled when reached. -->
+    <style name="MilestoneBadge" parent="Text.LabelLarge">
+        <item name="android:layout_width">@dimen/badge_milestone</item>
+        <item name="android:layout_height">@dimen/badge_milestone</item>
+        <item name="android:gravity">center</item>
+        <!-- The circle cannot grow (six of them must fit one row), so the number shrinks to fit instead.
+             The same number is in the line above the bar, which does follow the font scale. -->
+        <item name="android:maxLines">1</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">@dimen/type_label_small</item>
+        <item name="android:autoSizeMaxTextSize">@dimen/type_label_large</item>
+        <item name="android:background">@drawable/bg_badge</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="android:layout_gravity">center_vertical</item>
+    </style>
+    <!-- The plain ProgressBar is indeterminate-only, so it ignores setProgress. The horizontal
+         parent makes it determinate; everything else here is our own shape and colour. -->
+    <style name="Progress" parent="android:Widget.Material.ProgressBar.Horizontal">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/progress_height</item>
+        <item name="android:layout_marginTop">@dimen/space_4</item>
+        <item name="android:progressDrawable">@drawable/progress_track</item>
+        <item name="android:indeterminate">false</item>
+        <item name="android:min">@integer/progress_min</item>
+        <item name="android:max">@integer/progress_max</item>
+        <item name="android:importantForAccessibility">no</item>
     </style>
 </resources>

@@ -25,7 +25,7 @@ Date: 2026-11-04.
 **Repo state on the research date**
 
 - The repo's GitHub issue tracker has **0 issues** (checked 2026-11-04). There is no user feedback to learn from yet. Every "user problem" below comes from other projects.
-- `docs/launch-posts.md` was **stale**. It pitched "Instagram Reels and YouTube Shorts" and "about 120 lines", and the app has been Instagram only since v1.2. It has since been rewritten for Instagram only. Its line counts match the code (about 980 lines, the service 56).
+- `docs/launch-posts.md` was **stale**. It pitched "Instagram Reels and YouTube Shorts" and "about 120 lines", and the app has been Instagram only since v1.2. It has since been rewritten for Instagram only. Its line counts match the code (about 1,360 lines in v3.0, the service 59; it was 980 and 56 in v2.0).
 
 **Limits**
 
@@ -176,7 +176,7 @@ Sources, called **TOKENS** here: androidx Compose `material3/tokens/*.kt` in the
 
 Together the four files are 347 lines (`Welcome.java` 97, `Check.java` 87, `WeekChart.java` 100, `QsTile.java` 63). The whole app is 982 lines of Java in 8 files, and the part that acts on Instagram, `ReelBlockService.java`, is 56. Fewer good features beat many weak ones. Each answers a trust problem from section 2, and none touches the core idea.
 
-**Cost in practice.** The APK went from about 30 KB (v1.4) to 93,981 bytes (about 94 KB; zipped, about 64 KB). GitHub CI measured it with the real Android SDK (build-tools `d8`, compileSdk 37) on commit `6d93a21`. The lines of code are not the main cost. `unzip -lv ReelBlock.apk` on that build shows where the bytes are:
+**Cost in practice (v2.0).** The APK went from about 30 KB (v1.4) to 93,981 bytes (about 94 KB; zipped, about 64 KB). GitHub CI measured it with the real Android SDK (build-tools `d8`, compileSdk 37) on commit `6d93a21`. The lines of code are not the main cost. `unzip -lv ReelBlock.apk` on that build shows where the bytes are:
 
 | Part | Size | Notes |
 |---|---|---|

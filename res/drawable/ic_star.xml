@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Milestone star. Five points, drawn for Reel Block. Tinted by the view. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/icon_md" android:height="@dimen/icon_md" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="@android:color/white"
+        android:pathData="M12,3L14.47,9.1L21.04,9.56L15.99,13.8L17.58,20.19L12,16.7L6.42,20.19L8.01,13.8L2.96,9.56L9.53,9.1Z" />
+</vector>

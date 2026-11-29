@@ -19,6 +19,8 @@ public class ReelBlockService extends AccessibilityService {
     @Override
     protected void onServiceConnected() {
         connected = true;
+        // Blocking starts now: begin the streak if there is none. The app checks it again on every render.
+        if (!State.paused(this)) State.guard(this);
     }
 
     @Override
@@ -47,6 +49,7 @@ public class ReelBlockService extends AccessibilityService {
             performGlobalAction(GLOBAL_ACTION_BACK);
             // Back first, bookkeeping after: the count stays on the phone (no internet permission, no backup, no logs).
             State.recordClose(this);
+            State.guard(this); // one cheap read; it only writes when no run has started yet
             return;
         }
     }

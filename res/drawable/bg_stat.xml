@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One of the three number tiles under the hero. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/bg_card" />
+    <corners android:radius="@dimen/radius_lg_increased" />
+</shape>

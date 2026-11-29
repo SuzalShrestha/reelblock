@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pip, the Reel Block mascot: the launcher face with a head around it. Awake and guarding.
+     Same eye and smile geometry as ic_launcher_fg.xml, so the icon and the character are one drawing. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/mascot" android:height="@dimen/mascot" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="@color/mascot_on_body" android:pathData="M40,14h28a26,26 0 0 1 26,26v28a26,26 0 0 1 -26,26h-28a26,26 0 0 1 -26,-26v-28a26,26 0 0 1 26,-26z" />
+    <path android:fillColor="@color/mascot_on_eye" android:pathData="M36,39.5a5.5,5.5 0 0 1 11,0v17a5.5,5.5 0 0 1 -11,0z" />
+    <path android:fillColor="@color/mascot_on_eye" android:pathData="M61,39.5a5.5,5.5 0 0 1 11,0v17a5.5,5.5 0 0 1 -11,0z" />
+    <path android:strokeColor="@color/mascot_on_eye" android:strokeWidth="7" android:strokeLineCap="round"
+        android:pathData="M41,70q13,12 26,0" />
+</vector>

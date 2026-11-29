@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pip celebrating a milestone: happy eyes and an open smile. Shown once per milestone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/mascot" android:height="@dimen/mascot" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="@color/mascot_on_body" android:pathData="M40,14h28a26,26 0 0 1 26,26v28a26,26 0 0 1 -26,26h-28a26,26 0 0 1 -26,-26v-28a26,26 0 0 1 26,-26z" />
+    <path android:strokeColor="@color/mascot_on_eye" android:strokeWidth="6" android:strokeLineCap="round" android:fillColor="@android:color/transparent"
+        android:pathData="M34,52q7.5,-11 15,0" />
+    <path android:strokeColor="@color/mascot_on_eye" android:strokeWidth="6" android:strokeLineCap="round" android:fillColor="@android:color/transparent"
+        android:pathData="M59,52q7.5,-11 15,0" />
+    <path android:fillColor="@color/mascot_on_eye" android:pathData="M40,64a14,14 0 0 0 28,0z" />
+</vector>

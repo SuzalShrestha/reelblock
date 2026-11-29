@@ -9,4 +9,15 @@
     <integer name="motion_medium4">400</integer>
     <integer name="motion_long2">500</integer>
     <integer name="motion_extra_long1">700</integer>
+    <integer name="motion_extra_long4">1000</integer>
+    <!-- Pip blinks about this often, and the confetti falls for this long. -->
+    <integer name="mascot_blink_period">4200</integer>
+    <integer name="mascot_blink_shut">130</integer>
+    <integer name="mascot_bob_period">2600</integer>
+    <integer name="confetti_duration">1600</integer>
+    <integer name="confetti_pieces">28</integer>
+    <!-- ProgressBar works in whole steps; 1000 is fine enough for a smooth bar. -->
+    <integer name="progress_min">0</integer>
+    <integer name="progress_max">1000</integer>
+    <integer name="stagger_step">60</integer>
 </resources>

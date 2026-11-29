@@ -2,6 +2,7 @@
 """Checks every colour pair of the design system (docs/design-system.md, "Contrast pairs") for WCAG contrast.
 
     python3 tools/check_contrast.py        # exits 1 if any pair fails
+    python3 tools/check_contrast.py --md   # the same results as the table in docs/design-system.md
 
 Text needs 4.5:1, large text, icons and the edges of controls need 3:1. Three colour sets are checked:
   1. the fixed brand tokens (res/values/colors.xml, res/values-night/colors.xml), resolved through
@@ -39,10 +40,35 @@ PAIRS = [
     ("hero_off_fg", "hero_off_bg", 4.5, "hero text: off"),
     ("hero_problem_fg", "hero_problem_bg", 4.5, "hero text and its text button: stopped / Instagram changed"),
     ("on_error_container", "error_container", 4.5, "self-check problem icon"),
-    ("hero_on_badge_icon", "hero_on_badge", 3.0, "hero icon: on"),
-    ("hero_paused_badge_icon", "hero_paused_badge", 3.0, "hero icon: paused"),
-    ("hero_off_badge_icon", "hero_off_badge", 3.0, "hero icon: off"),
-    ("hero_problem_badge_icon", "hero_problem_badge", 3.0, "hero icon: problem"),
+    # The hero chip carries a word ("Guarding"), so it needs text contrast, not icon contrast.
+    ("hero_on_badge_icon", "hero_on_badge", 4.5, "hero chip: on"),
+    ("hero_paused_badge_icon", "hero_paused_badge", 4.5, "hero chip: paused"),
+    ("hero_off_badge_icon", "hero_off_badge", 4.5, "hero chip: off"),
+    ("hero_problem_badge_icon", "hero_problem_badge", 4.5, "hero chip: problem"),
+    # Pip: the body against its hero, and the eyes and smile against the body.
+    ("mascot_on_body", "hero_on_bg", 3.0, "Pip on the hero: blocking"),
+    ("mascot_on_eye", "mascot_on_body", 3.0, "Pip's eyes and smile: blocking"),
+    ("mascot_paused_body", "hero_paused_bg", 3.0, "Pip on the hero: paused"),
+    ("mascot_paused_eye", "mascot_paused_body", 3.0, "Pip's eyes and smile: paused"),
+    ("mascot_off_body", "hero_off_bg", 3.0, "Pip on the hero: off"),
+    ("mascot_off_eye", "mascot_off_body", 3.0, "Pip's eyes and smile: off"),
+    ("mascot_alert_body", "hero_problem_bg", 3.0, "Pip on the hero: problem"),
+    ("mascot_alert_eye", "mascot_alert_body", 3.0, "Pip's eyes and smile: problem"),
+    # Streak and milestones.
+    ("streak_icon", "streak_icon_bg", 3.0, "the streak flame in its circle"),
+    ("badge_earned_fg", "badge_earned_bg", 4.5, "the number in a milestone reached"),
+    ("badge_earned_bg", "bg_card", 3.0, "the filled circle of a milestone reached"),
+    ("badge_locked_edge", "bg_card", 3.0, "the ring of a milestone not reached"),
+    ("badge_locked_fg", "bg_card", 4.5, "the number in a milestone not reached"),
+    # Progress bars. The track itself carries no value: the same number is written next to the bar,
+    # so only the filled part has to be seen, against the card and against the track.
+    ("progress_fill", "bg_card", 3.0, "progress to the next milestone or streak goal"),
+    ("progress_fill", "progress_track", 3.0, "the filled part of a progress bar"),
+    # Chart bars inside their faint track.
+    ("chart_bar", "chart_track", 3.0, "chart bars in their track"),
+    ("chart_bar_today", "chart_track", 3.0, "chart bar today, in its track"),
+    ("chart_empty", "chart_track", 3.0, "chart: dot for a day with no Reels closed, in its track"),
+    ("chart_bar_label", "bg_card", 4.5, "the count above a bar and the weekday under it"),
     ("icon_default", "bg_card", 3.0, "chevrons, dialog option icons"),
     ("icon_default", "bg_dialog", 3.0, "dialog option icons"),
     ("primary", "bg_card", 3.0, "disclosure 'can' icons, switch track (on) against the switch bar"),
@@ -55,8 +81,8 @@ PAIRS = [
     ("indicator_active", "bg_window", 3.0, "page indicator, current page"),
     ("indicator_inactive", "bg_window", 3.0, "page indicator, other pages"),
     ("chart_empty", "bg_card", 3.0, "chart: dot for a day with no Reels closed"),
-    ("brand_fg", "brand_bg_bottom", 3.0, "logo: card on teal"),
-    ("brand_glyph", "brand_fg", 3.0, "logo: pause bars on the card"),
+    ("brand_fg", "brand_bg_bottom", 3.0, "logo: the face on teal"),
+    ("brand_fg", "brand_bg_top", 3.0, "logo: the face on the lighter end of the gradient"),
 ]
 
 # Material 3 tones per role (light, dark), used for the Android 14+ system role colours.
@@ -151,7 +177,22 @@ CONFIGS = [
 ]
 
 
+def table():
+    """Prints the contrast table of docs/design-system.md, section 10, so it is never typed by hand."""
+    light, dark = CONFIGS[0][1], CONFIGS[1][1]
+    dyn = [r for _, r in CONFIGS[2:]]
+    print("| # | Text or icon on background | Min | Light | Dark | Lowest in the 4 dynamic sets | Used for |")
+    print("|---|---|---|---|---|---|---|")
+    for i, (fg, bg, need, use) in enumerate(PAIRS, 1):
+        lo = min(ratio(r.lum(fg), r.lum(bg)) for r in dyn)
+        print("| %d | `%s` on `%s` | %.1f:1 | %.2f:1 | %.2f:1 | %.2f:1 | %s |" % (
+            i, fg, bg, need, ratio(light.lum(fg), light.lum(bg)), ratio(dark.lum(fg), dark.lum(bg)), lo, use))
+    return 0
+
+
 def main():
+    if "--md" in sys.argv:
+        return table()
     failures = 0
     for label, r in CONFIGS:
         print("== %s" % label)

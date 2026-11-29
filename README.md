@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icon.svg" width="96" alt="Reel Block icon: a paused Reel card in front of a feed card">
+  <img src="play/icon-512.png" width="96" alt="Reel Block icon: two pause bars as eyes, over a smile">
 </p>
 
 <h1 align="center">Reel Block</h1>
@@ -20,10 +20,10 @@
 https://github.com/user-attachments/assets/9e368622-f6dc-417e-a583-c22226c2a839
 
 <p align="center">
-  <img src="docs/screens/after-welcome-2-light.png" width="220" alt="First run: the screen &quot;What Reel Block can see&quot;, with what it can and never does, and the buttons Agree and continue and Not now">
-  <img src="docs/screens/after-home-on-light.png" width="220" alt="Home screen in light mode: Reels are blocked, with a chart of Reels closed this week">
-  <img src="docs/screens/after-home-on-dark.png" width="220" alt="Home screen in dark mode: Reels are blocked, with a chart of Reels closed this week">
-  <img src="docs/screens/after-pause-light.png" width="220" alt="The Pause blocking question: 15 minutes, 1 hour, or until I turn it back on">
+  <img src="docs/screens/after-home-on-screen-light.png" width="220" alt="Home screen in light mode: Pip the mascot says Reels are blocked, a 12-day streak, and today, this week and time saved">
+  <img src="docs/screens/after-home-on-dark.png" width="220" alt="Home screen in dark mode: the streak, the three numbers, the week in bars and the milestones">
+  <img src="docs/screens/after-home-paused-light.png" width="220" alt="Home screen with blocking paused: Pip is asleep and the hero is amber">
+  <img src="docs/screens/after-welcome-1-light.png" width="220" alt="First run: Keep Instagram. Lose the Reels.">
 </p>
 
 These screenshots are rendered from the real layouts with Robolectric native graphics. They are not taken
@@ -36,7 +36,33 @@ least 48dp, rendered with Robolectric. The harness that made them is in the repo
 
 ---
 
-## What's new in 2.0
+## What's new in 3.0
+
+Version 2.0 was calm and correct, and it was also a settings page you never opened twice. 3.0 gives the
+app a face and a reason to come back, and keeps every promise 2.0 made.
+
+- **A new mark, and a mascot made of it.** The pause glyph's two bars are now a pair of eyes over a
+  smile. The same drawing is the launcher icon, the in-app logo, the tile icon and **Pip**, the character
+  in the app. Pip guards while blocking is on (it breathes and blinks), sleeps while it is paused, looks
+  startled when Android has stopped it, and grins when you pass a milestone.
+- **A streak.** How many days you have kept blocking on without a pause, with a bar to the next round
+  number. It ends when you pause or turn it off, and it never nags you about it.
+- **Three numbers.** Reels closed today, this week, and about how much time they would have taken
+  (30 seconds each; the card says so). All three count up when the screen opens.
+- **Milestones.** Six steps, from your first Reel closed to a thousand, with one burst of confetti the
+  first time you pass one.
+- **A better week chart.** Brand colours instead of grey, the count above each bar, and a faint track
+  behind every day, so a quiet day reads as a day and not as a gap.
+- **Ready for Google Play.** `targetSdkVersion` 36 (33 was below what Play accepts), a
+  [privacy policy](docs/privacy-policy.md), and a [`play/`](play/) folder with the 512px icon, the
+  1024x500 feature graphic, the full listing text, the data-safety answers and the Accessibility API
+  declaration. Whether Google accepts an accessibility-service app is still their call; see
+  [`play/listing.md`](play/listing.md).
+- **Still the same promises.** Instagram only, no permission at all, no logs, no analytics, no account,
+  no notification. The APK is about 104 KB.
+
+<details>
+<summary>What was new in 2.0</summary>
 
 - **A new look.** Material 3, a calm teal brand, dark mode, and a new icon. On Android 12 and later
   it follows your wallpaper colours. See [Design](#design).
@@ -49,9 +75,8 @@ least 48dp, rendered with Robolectric. The harness that made them is in the repo
 - **Self-check.** It tells you when Android stopped Reel Block, when an Instagram update removed the
   Reels screen it looks for, when Instagram is not installed, and when it cannot tell.
 - **A Quick Settings tile.** Pause or resume from the top of your screen. Pausing asks for how long.
-- **Still the same promises.** Instagram only, no permission at all, no logs, no analytics, no account.
-  The APK grew from about 30 KB to about 94 KB because of the design system, vector icons and
-  illustrations, and dynamic colour.
+
+</details>
 
 ---
 
@@ -72,14 +97,17 @@ turn the blocker off. Reel Block removes only the endless Reels feed. Everything
 | Root, modified APKs, accounts, ads, tracking, logs | **None** |
 | Quick Settings tile | Pause (asks for how long) or resume |
 | Self-check | Tells you when Android stopped it or Instagram changed |
-| Size | About 94 KB |
+| What you see when you open it | A streak, today / this week / time saved, the week in bars, six milestones. All counted on your phone |
+| Notifications, badges, "don't lose your streak" | **None.** The app has no notification permission and sends none |
+| Size | About 104 KB |
 
 ## How it feels
 
 You tap the Reels tab. You are back on your feed before the first Reel plays.
 After a few days you stop reaching for it, because nothing is there.
 
-Open the app to see how many Reels it closed for you, today and this week, and share the number.
+Open the app and Pip tells you how it is going: the days you have kept it on, the Reels it closed today
+and this week, and the next milestone. Nothing is pushed at you; the app never sends a notification.
 
 ## Install in 2 minutes
 
@@ -153,8 +181,8 @@ The maintainer should register before 2027.
 
 **Is it safe? Accessibility apps can read my screen.**
 Yes, Android gives accessibility apps a lot of access. That is why Reel Block is open source and
-very small: [the part that acts on Instagram is 56 lines](src/dev/local/reelblock/ReelBlockService.java),
-and the whole app is about 980 lines of Java in [8 files](src/dev/local/reelblock). Read them. The app:
+very small: [the part that acts on Instagram is 59 lines](src/dev/local/reelblock/ReelBlockService.java),
+and the whole app is about 1,360 lines of Java in [10 files](src/dev/local/reelblock). Read them. The app:
 - listens only to Instagram (see [`accessibility.xml`](res/xml/accessibility.xml)), and the code
   checks the package again before it looks at any window,
 - looks for one view ID and reads no text, messages or images,
@@ -175,8 +203,15 @@ and the whole app is about 980 lines of Java in [8 files](src/dev/local/reelbloc
   Instagram install or update, and keeps the answer in memory while the app runs, not on disk.
 
 **Why is it not on the Play Store?**
-Google allows accessibility apps on the Play Store only for some uses. You can build the APK
-yourself from this source (see below) and compare.
+Google allows the accessibility API on the Play Store only for some uses, and a screen-time blocker is
+not clearly one of them. The app itself is ready to be submitted: the target API level, the icon, the
+Store graphics, the [privacy policy](docs/privacy-policy.md) and the data-safety answers are all done,
+in [`play/`](play/). Whether Google accepts it is their decision, and a refusal is possible. The GitHub
+release works either way. You can also build the APK yourself from this source (see below) and compare.
+
+**Does it nag me?**
+No. Reel Block has no notification permission, so it cannot send one. The streak and the milestones are
+only there when you open the app. Pausing is one tap and the app does not argue with you.
 
 **Does it work on iPhone?**
 No. iOS does not let apps act on other apps. On iPhone, the closest option is a Screen Time limit
@@ -270,11 +305,14 @@ Releases are signed with the maintainer's key, which is the same key as older re
 ```sh
 python3 tools/check_contrast.py   # every colour pair, light, dark and dynamic colour; exits 1 on failure
 python3 tools/check_tokens.py     # layouts and drawables use design tokens only
+tools/check_logic.sh              # 32 checks on the streak and milestone maths (needs ./build.sh first)
 tools/device-check.sh             # on a phone with adb: install, a Reel closes and the count goes up,
                                   # the tile pauses and resumes, self-check, no Recents card or crashed
                                   # service on HyperOS, screenshots in light, dark and font 2.0,
                                   # every clickable node labelled
 tools/screens/run.sh ShotsR       # no phone: render the screens with Robolectric and audit the labels
+tools/screens/publish.sh          # copy a finished run into docs/screens/ under the documented names
+tools/play-assets.sh              # macOS: rebuild play/icon-512.png and the feature graphic from the SVGs
 ```
 
 **`tools/device-check.sh` has not been run yet.** It was written where no phone was available, so its first
@@ -301,10 +339,11 @@ because `androidx.test` is only on Google's Maven. [`docs/screens/`](docs/screen
 GitHub Actions runs the first two checks on every push, plus a search for logging and network code, a check
 that `accessibility.xml` has exactly one `packageNames` attribute and that it is exactly `com.instagram.android`,
 the build, and a "no permissions" check on the APK. See [`.github/workflows/build.yml`](.github/workflows/build.yml).
-The built APK is 93,981 bytes (about 94 KB; zipped, about 64 KB), measured by GitHub CI with the real Android
-SDK (build-tools `d8`, `compileSdk` 37) on commit `6d93a21`. It is smaller than before because unused colour
-roles, styles and drawables were removed, `build.sh` runs `aapt2 optimize` and `d8 --release`, and the `R`
-classes are left out of the dex. Version 1.4 was about 30 KB. The numbers are in
+The built APK is 106,773 bytes (about 104 KB; zipped, about 73 KB), measured with build-tools 36.0.0 and
+`compileSdk` 36. Version 1.4 was about 30 KB and 2.0 was about 94 KB; the 10 KB that 3.0 adds are the
+mascot and brand vectors, the streak, tiles and milestones in the layout, and two new classes (`Mascot`
+and `Confetti`). Four icons, a style and a type style that the redesign made unnecessary were deleted. `build.sh` still runs `aapt2 optimize` and
+`d8 --release` and leaves the `R` classes out of the dex. The 2.0 numbers are in
 [docs/research.md](docs/research.md).
 
 Merging does not make a release. To release, bump `versionCode` and `versionName` in
@@ -313,8 +352,17 @@ checks the APK has the release key and no permissions, and uploads it to GitHub 
 
 ## Design
 
-The look follows a written design system: [docs/design-system.md](docs/design-system.md). The research
-behind v2.0 (what builds and breaks trust in apps like this) is in [docs/research.md](docs/research.md).
+The look follows a written design system: [docs/design-system.md](docs/design-system.md) — the brand and
+the mascot, every colour, size, type and motion token, the components, the accessibility rules and all 54
+checked contrast pairs. The research behind v2.0 (what builds and breaks trust in apps like this) is in
+[docs/research.md](docs/research.md).
+
+## Privacy and the Play Store
+
+- [docs/privacy-policy.md](docs/privacy-policy.md) — what the app keeps, where, and for how long.
+- [play/listing.md](play/listing.md) — the Store listing, the data-safety answers, the Accessibility API
+  declaration, and an honest note on what is still missing before a first upload (an `.aab` build and a
+  verified developer account).
 
 ## Spread it
 

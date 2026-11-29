@@ -52,18 +52,23 @@
     <dimen name="icon_md">24dp</dimen>
     <dimen name="icon_lg">32dp</dimen>
     <dimen name="icon_xl">40dp</dimen>
-    <dimen name="badge_hero">64dp</dimen>
     <dimen name="badge_list">40dp</dimen>
     <!-- Adaptive launcher icon canvas (fixed by Android: 108dp, safe zone 66dp). -->
     <dimen name="adaptive_icon">108dp</dimen>
-    <dimen name="logo_mark">40dp</dimen>
+    <dimen name="logo_mark">36dp</dimen>
+    <!-- Pip, the mascot: big in the hero, small on an onboarding page. -->
+    <dimen name="mascot">96dp</dimen>
+    <dimen name="mascot_small">64dp</dimen>
+    <!-- Milestone circle and the bar that counts up to the next one. -->
+    <dimen name="badge_milestone">48dp</dimen>
+    <dimen name="progress_height">10dp</dimen>
     <dimen name="wordmark_height">22dp</dimen>
     <dimen name="wordmark_width">140dp</dimen>
-    <dimen name="illustration_height">200dp</dimen>
-    <dimen name="illustration_width">280dp</dimen>
-    <dimen name="chart_height">96dp</dimen>
-    <dimen name="chart_bar_width">20dp</dimen>
-    <dimen name="chart_empty_size">6dp</dimen>
+    <dimen name="illustration_height">216dp</dimen>
+    <dimen name="illustration_width">300dp</dimen>
+    <dimen name="chart_height">104dp</dimen>
+    <dimen name="chart_bar_width">22dp</dimen>
+    <dimen name="chart_empty_size">8dp</dimen>
     <dimen name="step_badge">28dp</dimen>
     <dimen name="dot_size">8dp</dimen>
     <dimen name="dot_active_width">24dp</dimen>
@@ -105,4 +110,8 @@
     <item name="pop_start_scale" format="float" type="dimen">0.6</item>
     <item name="pop_overshoot" format="float" type="dimen">2.2</item>
     <item name="press_scale" format="float" type="dimen">0.97</item>
+    <!-- Pip breathes: the height of the idle bob, and how far the confetti falls. -->
+    <dimen name="mascot_bob">4dp</dimen>
+    <dimen name="confetti_height">220dp</dimen>
+    <dimen name="confetti_piece">7dp</dimen>
 </resources>

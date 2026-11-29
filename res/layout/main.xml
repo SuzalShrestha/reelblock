@@ -1,33 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Home. Order: one clear status with one main action, then the count, then everything else.
+<!-- Home. Top to bottom: who is guarding you (Pip and one main action), how long you have kept it on,
+     what it did, and only then the settings-like rows. Confetti sits over everything for a milestone.
      Only tokens here: @dimen, @color, @style, @string. tools/check_tokens.py enforces it. -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+<ScrollView
     android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:fillViewport="true" android:clipToPadding="false">
+    android:fillViewport="true" android:clipToPadding="false" android:scrollbars="none">
     <LinearLayout android:id="@+id/content" style="@style/Screen">
 
-        <!-- App bar: brand mark and wordmark. -->
+        <!-- App bar: brand mark, wordmark, and one icon action. -->
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:minHeight="@dimen/space_16" android:orientation="horizontal" android:gravity="center_vertical"
-            android:paddingStart="@dimen/space_1" android:paddingTop="@dimen/space_2"
-            android:contentDescription="@string/app_name" android:focusable="true"
-            android:accessibilityHeading="true">
+            android:paddingTop="@dimen/space_2">
             <ImageView android:layout_width="@dimen/logo_mark" android:layout_height="@dimen/logo_mark"
-                android:src="@drawable/logo_mark" android:importantForAccessibility="no" />
+                android:src="@drawable/logo_mark" android:contentDescription="@string/app_name"
+                android:focusable="true" android:accessibilityHeading="true" />
             <ImageView android:layout_width="@dimen/wordmark_width" android:layout_height="@dimen/wordmark_height"
                 android:layout_marginStart="@dimen/space_3" android:src="@drawable/wordmark"
                 android:tint="@color/text_primary" android:importantForAccessibility="no" />
+            <View android:layout_width="@dimen/space_0" android:layout_height="@dimen/space_0" android:layout_weight="1" />
+            <ImageButton android:id="@+id/share_button" style="@style/IconButton" android:src="@drawable/ic_share"
+                android:contentDescription="@string/share_title" />
         </LinearLayout>
 
-        <!-- Status hero. Colours, icon and texts are set per state in MainActivity.render(). -->
+        <!-- Status hero. Pip, one sentence, one main action. Colours and faces per state in MainActivity.render(). -->
         <LinearLayout android:id="@+id/hero" style="@style/Hero">
-            <ImageView android:id="@+id/hero_badge" style="@style/HeroBadge" android:src="@drawable/ic_status_on" />
+            <dev.local.reelblock.Mascot android:id="@+id/hero_mascot" style="@style/MascotHero" />
+            <TextView android:id="@+id/hero_chip" style="@style/Chip" />
             <TextView android:id="@+id/hero_title" style="@style/Text.HeadlineMedium.Emphasized"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_5" android:accessibilityHeading="true"
+                android:layout_marginTop="@dimen/space_3" android:gravity="center" android:accessibilityHeading="true"
                 android:accessibilityLiveRegion="polite" />
             <TextView android:id="@+id/hero_body" style="@style/Text.BodyLarge" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_2" />
+                android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_2" android:gravity="center" />
             <!-- Main action while the service runs: block or pause. -->
             <Switch android:id="@+id/block_switch" style="@style/SwitchRow" android:text="@string/block_switch"
                 android:visibility="gone" />
@@ -37,30 +43,85 @@
                 android:visibility="gone" />
         </LinearLayout>
 
-        <!-- This week: on-device counts only. -->
+        <!-- Streak: days since the last pause. Hidden while nothing is being blocked. -->
+        <LinearLayout android:id="@+id/streak_card" style="@style/Card" android:focusable="true" android:visibility="gone">
+            <LinearLayout style="@style/CardHead">
+                <ImageView android:id="@+id/streak_icon" style="@style/CardHeadIcon" android:src="@drawable/ic_flame"
+                    android:backgroundTint="@color/streak_icon_bg" android:tint="@color/streak_icon" />
+                <TextView android:id="@+id/streak_days" style="@style/StreakNumber" />
+                <TextView android:id="@+id/streak_label" style="@style/Text.TitleMedium"
+                    android:layout_width="@dimen/space_0" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="@dimen/space_2" />
+            </LinearLayout>
+            <ProgressBar android:id="@+id/streak_progress" style="@style/Progress" />
+            <TextView android:id="@+id/streak_next" style="@style/Text.BodyMedium.Secondary"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_3" />
+        </LinearLayout>
+
+        <!-- Three numbers: today, this week, and the time those Reels would have taken. -->
+        <LinearLayout android:id="@+id/stat_row" style="@style/StatRow">
+            <LinearLayout style="@style/StatTile">
+                <TextView android:id="@+id/stat_today" style="@style/StatValue" />
+                <TextView style="@style/StatLabel" android:text="@string/stat_today" />
+            </LinearLayout>
+            <LinearLayout style="@style/StatTile" android:layout_marginStart="@dimen/space_2">
+                <TextView android:id="@+id/stat_week" style="@style/StatValue" />
+                <TextView style="@style/StatLabel" android:text="@string/stat_week" />
+            </LinearLayout>
+            <LinearLayout style="@style/StatTile" android:layout_marginStart="@dimen/space_2">
+                <TextView android:id="@+id/stat_time" style="@style/StatValue" />
+                <TextView style="@style/StatLabel" android:text="@string/stat_time" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- The week in bars. On-device counts only. -->
         <LinearLayout android:id="@+id/week_card" style="@style/Card">
-            <TextView style="@style/Text.TitleMedium" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="@string/week_title" android:accessibilityHeading="true" />
-            <LinearLayout android:id="@+id/week_numbers" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:orientation="vertical" android:focusable="true">
-                <TextView android:id="@+id/week_count" style="@style/Text.DisplayLarge.Emphasized"
-                    android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_2" />
-                <TextView android:id="@+id/week_label" style="@style/Text.BodyLarge.Secondary"
-                    android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <LinearLayout style="@style/CardHead">
+                <ImageView style="@style/CardHeadIcon" android:src="@drawable/ic_chart" />
+                <TextView style="@style/CardTitle" android:text="@string/week_title" />
             </LinearLayout>
             <dev.local.reelblock.WeekChart android:id="@+id/chart" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_5" />
             <TextView android:id="@+id/week_more" style="@style/Text.BodyMedium.Secondary"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_4" />
-            <!-- Empty state: shown instead of the numbers while nothing was closed. -->
+            <!-- Empty state: shown instead of the bars while nothing was closed. -->
             <LinearLayout android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical" android:visibility="gone">
                 <TextView style="@style/EmptyState.Title" android:text="@string/empty_title" />
                 <TextView style="@style/Text.BodyMedium.Secondary" android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_1"
                     android:text="@string/empty_body" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Milestones: six steps, filled once you pass them. -->
+        <LinearLayout android:id="@+id/milestone_card" style="@style/Card" android:focusable="true">
+            <LinearLayout style="@style/CardHead">
+                <ImageView style="@style/CardHeadIcon" android:src="@drawable/ic_star" />
+                <TextView style="@style/CardTitle" android:text="@string/milestones_title" />
+            </LinearLayout>
+            <TextView android:id="@+id/milestone_next" style="@style/Text.BodyMedium.Secondary"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2" />
+            <ProgressBar android:id="@+id/milestone_progress" style="@style/Progress" />
+            <!-- Six steps. A Space between each pair shares out whatever width is left, so the
+                 circles stay round on a small screen instead of being squeezed. -->
+            <LinearLayout android:id="@+id/milestone_row" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_5"
+                android:orientation="horizontal" android:baselineAligned="false">
+                <TextView android:id="@+id/badge_0" style="@style/MilestoneBadge" />
+                <Space android:layout_width="@dimen/space_0" android:layout_height="@dimen/space_0" android:layout_weight="1" />
+                <TextView android:id="@+id/badge_1" style="@style/MilestoneBadge" />
+                <Space android:layout_width="@dimen/space_0" android:layout_height="@dimen/space_0" android:layout_weight="1" />
+                <TextView android:id="@+id/badge_2" style="@style/MilestoneBadge" />
+                <Space android:layout_width="@dimen/space_0" android:layout_height="@dimen/space_0" android:layout_weight="1" />
+                <TextView android:id="@+id/badge_3" style="@style/MilestoneBadge" />
+                <Space android:layout_width="@dimen/space_0" android:layout_height="@dimen/space_0" android:layout_weight="1" />
+                <TextView android:id="@+id/badge_4" style="@style/MilestoneBadge" />
+                <Space android:layout_width="@dimen/space_0" android:layout_height="@dimen/space_0" android:layout_weight="1" />
+                <TextView android:id="@+id/badge_5" style="@style/MilestoneBadge" />
             </LinearLayout>
         </LinearLayout>
 
@@ -156,3 +217,7 @@
             android:layout_height="wrap_content" android:layout_marginTop="@dimen/space_6" android:gravity="center" />
     </LinearLayout>
 </ScrollView>
+<!-- Milestone celebration. Draws nothing until MainActivity asks it to. -->
+<dev.local.reelblock.Confetti android:id="@+id/confetti" android:layout_width="match_parent"
+    android:layout_height="@dimen/confetti_height" />
+</FrameLayout>

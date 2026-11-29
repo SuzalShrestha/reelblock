@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+  <!-- The Play Store icon. Same geometry as res/drawable/ic_launcher_bg.xml and ic_launcher_fg.xml,
+       with the launcher's squircle already applied, because the Store shows the icon unmasked. -->
+  <defs>
+    <linearGradient id="g" x1="20" y1="0" x2="88" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00696B"/><stop offset="1" stop-color="#0B5153"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="url(#g)"/>
+  <path fill="#BFEFEC" d="M36,39.5a5.5,5.5 0 0 1 11,0v17a5.5,5.5 0 0 1 -11,0z"/><path fill="#BFEFEC" d="M61,39.5a5.5,5.5 0 0 1 11,0v17a5.5,5.5 0 0 1 -11,0z"/><path stroke="#BFEFEC" stroke-width="7" stroke-linecap="round" fill="none" d="M41,70q13,12 26,0"/>
+</svg>

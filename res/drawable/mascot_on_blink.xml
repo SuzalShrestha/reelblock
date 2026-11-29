@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pip with the eyes shut: shown for a moment by Mascot.java, so the character looks alive. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/mascot" android:height="@dimen/mascot" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="@color/mascot_on_body" android:pathData="M40,14h28a26,26 0 0 1 26,26v28a26,26 0 0 1 -26,26h-28a26,26 0 0 1 -26,-26v-28a26,26 0 0 1 26,-26z" />
+    <path android:fillColor="@color/mascot_on_eye" android:pathData="M39.5,44.5h4a3.5,3.5 0 0 1 0,7h-4a3.5,3.5 0 0 1 0,-7z" />
+    <path android:fillColor="@color/mascot_on_eye" android:pathData="M64.5,44.5h4a3.5,3.5 0 0 1 0,7h-4a3.5,3.5 0 0 1 0,-7z" />
+    <path android:strokeColor="@color/mascot_on_eye" android:strokeWidth="7" android:strokeLineCap="round"
+        android:pathData="M41,70q13,12 26,0" />
+</vector>

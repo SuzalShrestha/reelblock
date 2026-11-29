@@ -17,6 +17,7 @@ import android.view.animation.AnimationUtils;
 import android.view.animation.Interpolator;
 import android.widget.TextView;
 import java.text.NumberFormat;
+import java.util.function.IntFunction;
 
 // Small shared UI helpers: edge-to-edge, M3 motion with the motion tokens, and the dialog shell.
 // Every animation checks "Remove animations" (ValueAnimator.areAnimatorsEnabled) and jumps to the end if it is on.
@@ -79,14 +80,44 @@ final class Ui {
         va.start();
     }
 
-    // A number that counts up to its value, once, when the screen opens.
-    static void countUp(TextView t, int value) {
-        NumberFormat f = NumberFormat.getInstance();
-        if (!animate() || value < 2) { t.setText(f.format(value)); return; }
+    // A number that counts up to its value, once, when the screen opens. `fmt` turns the number into the
+    // text to show, so a tile can count up to "12 min" as well as to "12".
+    static void countUp(TextView t, int value, IntFunction<String> fmt) {
+        if (!animate() || value < 2) { t.setText(fmt.apply(value)); return; }
         ValueAnimator va = ValueAnimator.ofInt(0, value);
         va.setDuration(ms(t.getContext(), R.integer.motion_extra_long1));
         va.setInterpolator(curve(t.getContext(), R.interpolator.emphasized_decelerate));
-        va.addUpdateListener(x -> t.setText(f.format((int) x.getAnimatedValue())));
+        va.addUpdateListener(x -> t.setText(fmt.apply((int) x.getAnimatedValue())));
+        va.start();
+    }
+
+    static String number(int v) {
+        return NumberFormat.getInstance().format(v);
+    }
+
+    // Cards that arrive one after the other when the screen opens, so the eye follows them down.
+    static void stagger(View... views) {
+        if (!animate()) return;
+        int step = ms(views[0].getContext(), R.integer.stagger_step);
+        float dy = views[0].getResources().getDimension(R.dimen.space_4);
+        for (int i = 0; i < views.length; i++) {
+            View v = views[i];
+            if (v.getVisibility() != View.VISIBLE) continue;
+            v.setAlpha(0);
+            v.setTranslationY(dy);
+            v.animate().alpha(1).translationY(0).setStartDelay((long) step * i)
+                .setDuration(ms(v.getContext(), R.integer.motion_long2))
+                .setInterpolator(curve(v.getContext(), R.interpolator.emphasized_decelerate)).start();
+        }
+    }
+
+    // A bar that fills to its value instead of jumping there.
+    static void fill(android.widget.ProgressBar bar, int to) {
+        if (!animate()) { bar.setProgress(to); return; }
+        ValueAnimator va = ValueAnimator.ofInt(0, to);
+        va.setDuration(ms(bar.getContext(), R.integer.motion_extra_long1));
+        va.setInterpolator(curve(bar.getContext(), R.interpolator.emphasized_decelerate));
+        va.addUpdateListener(x -> bar.setProgress((int) x.getAnimatedValue()));
         va.start();
     }
 

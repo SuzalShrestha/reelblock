@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pip asleep: closed eyes, a yawn and three sleep bubbles. Nothing is being guarded. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/mascot" android:height="@dimen/mascot" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="@color/mascot_off_body" android:pathData="M40,14h28a26,26 0 0 1 26,26v28a26,26 0 0 1 -26,26h-28a26,26 0 0 1 -26,-26v-28a26,26 0 0 1 26,-26z" />
+    <path android:strokeColor="@color/mascot_off_eye" android:strokeWidth="6" android:strokeLineCap="round" android:fillColor="@android:color/transparent"
+        android:pathData="M34,45q7.5,9 15,0" />
+    <path android:strokeColor="@color/mascot_off_eye" android:strokeWidth="6" android:strokeLineCap="round" android:fillColor="@android:color/transparent"
+        android:pathData="M59,45q7.5,9 15,0" />
+    <path android:fillColor="@color/mascot_off_eye" android:pathData="M49,70a5,4 0 1 0 10,0a5,4 0 1 0 -10,0z" />
+    <path android:fillColor="@color/mascot_off_body" android:pathData="M90,33a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z" />
+    <path android:fillColor="@color/mascot_off_body" android:pathData="M97,19a3.5,3.5 0 1 0 7,0a3.5,3.5 0 1 0 -7,0z" />
+    <path android:fillColor="@color/mascot_off_body" android:pathData="M101,8a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0z" />
+</vector>

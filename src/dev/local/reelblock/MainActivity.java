@@ -14,13 +14,14 @@ import android.text.format.DateFormat;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.Switch;
 import android.widget.TextView;
-import java.text.NumberFormat;
 import java.util.Date;
 
-// The app screen: first-run onboarding (Welcome.java), then home: one status with one action, this week's
-// count, the self-check, shortcuts, and the privacy promises. Layouts: res/layout/{main,welcome}.xml.
+// The app screen: first-run onboarding (Welcome.java), then home. Home, top to bottom: Pip and one main
+// action, the streak, three numbers, the week in bars, the milestones, then the settings-like rows.
+// Layouts: res/layout/{main,welcome}.xml. Views: Mascot, WeekChart, Confetti.
 public class MainActivity extends Activity {
     static final String REPO = "https://github.com/SuzalShrestha/reelblock";
     static final String EXTRA_PAUSE = "pause"; // from the Quick Settings tile: ask "pause for how long?"
@@ -32,12 +33,17 @@ public class MainActivity extends Activity {
     private long graceUntil;
     private Dialog dialog;
     private boolean announceCheck;
+    // While this is in the future, Pip wears the celebrating face (a milestone was just passed).
+    private long cheerUntil;
+    private static final int[] BADGES = {R.id.badge_0, R.id.badge_1, R.id.badge_2, R.id.badge_3, R.id.badge_4, R.id.badge_5};
     private final Runnable rerender = this::render;
     private final Runnable checkDone = () -> { if (!isDestroyed()) render(); };
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+            android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);
         // After a rotation or a theme change, stay on the same onboarding page.
         if (b != null && b.containsKey("page")) welcome = new Welcome(this, b.getInt("page"), b.getBoolean("fromHome"));
         // First run only: explain before asking. "Not now" (seen) and an already enabled service skip it.
@@ -82,9 +88,11 @@ public class MainActivity extends Activity {
         findViewById(R.id.help_row).setOnClickListener(v -> welcome(Welcome.SETUP));
         findViewById(R.id.see_row).setOnClickListener(v -> welcome(Welcome.DISCLOSURE));
         findViewById(R.id.code_row).setOnClickListener(v -> Ui.start(this, Ui.web(REPO)));
-        findViewById(R.id.share_row).setOnClickListener(v -> Ui.start(this, Intent.createChooser(
+        View.OnClickListener share = v -> Ui.start(this, Intent.createChooser(
             new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, shareText()),
-            getString(R.string.share))));
+            getString(R.string.share)));
+        findViewById(R.id.share_row).setOnClickListener(share);
+        findViewById(R.id.share_button).setOnClickListener(share);
         // Xiaomi only: without Autostart, the phone does not restart the service after it stops the app.
         // setPackage: only Xiaomi's own app may answer, never another app that copies the action.
         Intent autostart = new Intent("miui.intent.action.OP_AUTO_START").setPackage("com.miui.securitycenter");
@@ -160,10 +168,18 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    @Override
-    public void onBackPressed() {
+    // Back. From Android 13 the system calls the registered callback instead of onBackPressed(), and from
+    // targetSdk 36 predictive back is on, so onBackPressed() is never called. Both paths do the same thing:
+    // inside the first run, go to the previous page; otherwise leave the app.
+    private void back() {
         if (welcome != null && welcome.back()) return;
-        super.onBackPressed();
+        finish();
+    }
+
+    @Override
+    @SuppressWarnings("deprecation") // the path for Android 12 and older, which has no back callback
+    public void onBackPressed() {
+        back();
     }
 
     // Leave no Recents card. On Xiaomi/HyperOS, swiping the card away kills every process of the app
@@ -192,54 +208,74 @@ public class MainActivity extends Activity {
             : check.status == Check.STOPPED ? Hero.STOPPED
             : paused ? Hero.PAUSED
             : check.status == Check.CHANGED ? Hero.CHANGED : Hero.ON;
+        if (firstRender) celebrate(); // sets cheerUntil, which the face below reads
         long wait = graceUntil - SystemClock.uptimeMillis();
         if (h == Hero.STOPPED && wait > 0) {
             // Say nothing yet (no red hero, no "Not running" line): look again when the grace ends.
             heroView.setVisibility(View.INVISIBLE);
             ((TextView) findViewById(R.id.check_body)).setText(null);
             heroView.postDelayed(rerender, wait);
-            renderWeek();
+            renderNumbers();
+            renderStreak();
+            renderMilestones();
             firstRender = false;
             return;
         }
 
+        // The streak counts only while Reel Block really blocks. Anything else ends the run.
+        if (h == Hero.ON || h == Hero.CHANGED) State.guard(this); else State.breakStreak(this);
+
         TextView title = findViewById(R.id.hero_title), body = findViewById(R.id.hero_body);
-        ImageView badge = findViewById(R.id.hero_badge);
-        int bg, fg, badgeBg, badgeFg, icon;
+        TextView chip = findViewById(R.id.hero_chip);
+        Mascot mascot = findViewById(R.id.hero_mascot);
+        int bg, fg, chipBg, chipFg, face, blink, chipText;
         switch (h) {
-            case ON: bg = R.color.hero_on_bg; fg = R.color.hero_on_fg; badgeBg = R.color.hero_on_badge;
-                badgeFg = R.color.hero_on_badge_icon; icon = R.drawable.ic_status_on;
+            case ON: bg = R.color.hero_on_bg; fg = R.color.hero_on_fg; chipBg = R.color.hero_on_badge;
+                chipFg = R.color.hero_on_badge_icon; face = R.drawable.mascot_on; blink = R.drawable.mascot_on_blink;
+                chipText = R.string.chip_on;
                 title.setText(R.string.hero_on_title);
                 body.setText(check.status == Check.NO_INSTAGRAM ? R.string.hero_on_no_instagram : R.string.hero_on_body); break;
-            case PAUSED: bg = R.color.hero_paused_bg; fg = R.color.hero_paused_fg; badgeBg = R.color.hero_paused_badge;
-                badgeFg = R.color.hero_paused_badge_icon; icon = R.drawable.ic_status_paused;
+            case PAUSED: bg = R.color.hero_paused_bg; fg = R.color.hero_paused_fg; chipBg = R.color.hero_paused_badge;
+                chipFg = R.color.hero_paused_badge_icon; face = R.drawable.mascot_paused; blink = 0;
+                chipText = R.string.chip_paused;
                 title.setText(R.string.hero_paused_title);
                 body.setText(until > 0 ? getString(R.string.hero_paused_until,
                     DateFormat.getTimeFormat(this).format(new Date(until))) : getString(R.string.hero_paused_body));
                 // Show "on" again when the pause ends while this screen is open.
                 if (until > 0) heroView.postDelayed(rerender, until - System.currentTimeMillis() + 500);
                 break;
-            case OFF: bg = R.color.hero_off_bg; fg = R.color.hero_off_fg; badgeBg = R.color.hero_off_badge;
-                badgeFg = R.color.hero_off_badge_icon; icon = R.drawable.ic_status_off;
+            case OFF: bg = R.color.hero_off_bg; fg = R.color.hero_off_fg; chipBg = R.color.hero_off_badge;
+                chipFg = R.color.hero_off_badge_icon; face = R.drawable.mascot_off; blink = 0;
+                chipText = R.string.chip_off;
                 title.setText(R.string.hero_off_title); body.setText(R.string.hero_off_body); break;
-            case STOPPED: bg = R.color.hero_problem_bg; fg = R.color.hero_problem_fg; badgeBg = R.color.hero_problem_badge;
-                badgeFg = R.color.hero_problem_badge_icon; icon = R.drawable.ic_status_problem;
+            case STOPPED: bg = R.color.hero_problem_bg; fg = R.color.hero_problem_fg; chipBg = R.color.hero_problem_badge;
+                chipFg = R.color.hero_problem_badge_icon; face = R.drawable.mascot_alert; blink = 0;
+                chipText = R.string.chip_problem;
                 title.setText(R.string.hero_stopped_title); body.setText(R.string.hero_stopped_body); break;
-            default: bg = R.color.hero_problem_bg; fg = R.color.hero_problem_fg; badgeBg = R.color.hero_problem_badge;
-                badgeFg = R.color.hero_problem_badge_icon; icon = R.drawable.ic_status_problem;
+            default: bg = R.color.hero_problem_bg; fg = R.color.hero_problem_fg; chipBg = R.color.hero_problem_badge;
+                chipFg = R.color.hero_problem_badge_icon; face = R.drawable.mascot_alert; blink = 0;
+                chipText = R.string.chip_problem;
                 title.setText(R.string.hero_changed_title);
                 body.setText(getString(R.string.hero_changed_body, check.instagramVersion));
+        }
+        // A milestone was just passed: Pip grins for a moment, then goes back to the state face.
+        long cheer = cheerUntil - SystemClock.uptimeMillis();
+        if (cheer > 0) {
+            face = R.drawable.mascot_cheer;
+            blink = 0;
+            heroView.postDelayed(rerender, cheer);
         }
         Ui.tint(heroView, getColor(bg));
         if (heroView.getVisibility() != View.VISIBLE) Ui.enter(heroView, 0, getResources().getDimension(R.dimen.space_4));
         title.setTextColor(getColor(fg));
         body.setTextColor(getColor(fg));
+        chip.setText(chipText);
+        chip.setTextColor(getColor(chipFg));
+        chip.setBackgroundTintList(getColorStateList(chipBg));
         Button action = findViewById(R.id.hero_action), action2 = findViewById(R.id.hero_action2);
         action2.setTextColor(getColor(fg));
-        badge.setImageResource(icon);
-        badge.setBackgroundTintList(getColorStateList(badgeBg));
-        badge.setImageTintList(getColorStateList(badgeFg));
-        if (shown != null && shown != h) Ui.pop(badge);
+        if (shown != null && shown != h) Ui.pop(mascot);
+        mascot.setFace(face, blink);
         shown = h;
 
         // One main action per state.
@@ -260,7 +296,9 @@ public class MainActivity extends Activity {
             action2.setOnClickListener(v -> Ui.start(this, Ui.web(REPO + "/issues/new?template=id-changed.md")));
         }
 
-        renderWeek();
+        renderNumbers();
+        renderStreak();
+        renderMilestones();
         TextView checkBody = findViewById(R.id.check_body);
         String v = check.instagramVersion;
         checkBody.setText(check.status == Check.OK ? getString(R.string.check_ok, v)
@@ -279,30 +317,99 @@ public class MainActivity extends Activity {
         checkIcon.setImageResource(bad ? R.drawable.ic_status_problem : R.drawable.ic_health);
         checkIcon.setBackgroundTintList(getColorStateList(bad ? R.color.error_container : R.color.secondary_container));
         checkIcon.setImageTintList(getColorStateList(bad ? R.color.on_error_container : R.color.on_secondary_container));
+        if (firstRender) Ui.stagger(findViewById(R.id.streak_card), findViewById(R.id.stat_row),
+            findViewById(R.id.week_card), findViewById(R.id.milestone_card));
         firstRender = false;
     }
 
-    private void renderWeek() {
+    // Today, this week, and the time those Reels would have taken. The last one is an estimate from one
+    // fixed number of seconds per Reel (State.SECONDS_PER_REEL); the week card says so under the bars.
+    private void renderNumbers() {
         int[] week = State.week(this);
         int sum = 0;
         for (int n : week) sum += n;
         int total = State.total(this);
         boolean empty = total == 0;
-        findViewById(R.id.week_numbers).setVisibility(empty ? View.GONE : View.VISIBLE);
+        findViewById(R.id.stat_row).setVisibility(empty ? View.GONE : View.VISIBLE);
         findViewById(R.id.chart).setVisibility(empty ? View.GONE : View.VISIBLE);
         findViewById(R.id.week_more).setVisibility(empty ? View.GONE : View.VISIBLE);
         findViewById(R.id.empty).setVisibility(empty ? View.VISIBLE : View.GONE);
         if (empty) return;
-        NumberFormat f = NumberFormat.getInstance();
-        TextView count = findViewById(R.id.week_count);
-        if (firstRender) Ui.countUp(count, sum);
-        else count.setText(f.format(sum));
-        String label = getResources().getQuantityString(R.plurals.week_count, sum);
-        ((TextView) findViewById(R.id.week_label)).setText(label);
-        findViewById(R.id.week_numbers).setContentDescription(f.format(sum) + " " + label + ", " + getString(R.string.week_title));
+        tile(R.id.stat_today, R.string.stat_today, week[6], Ui::number);
+        tile(R.id.stat_week, R.string.stat_week, sum, Ui::number);
+        tile(R.id.stat_time, R.string.stat_time, sum * State.SECONDS_PER_REEL / 60, this::minutes);
         ((WeekChart) findViewById(R.id.chart)).setCounts(week, firstRender);
-        ((TextView) findViewById(R.id.week_more)).setText(getString(R.string.today_count, f.format(week[6]))
-            + getString(R.string.stats_separator) + getString(R.string.total_count, f.format(total)));
+        ((TextView) findViewById(R.id.week_more)).setText(getString(R.string.total_count, Ui.number(total))
+            + getString(R.string.stats_separator) + getString(R.string.week_estimate, State.SECONDS_PER_REEL));
+    }
+
+    private void tile(int valueId, int labelId, int value, java.util.function.IntFunction<String> fmt) {
+        TextView t = findViewById(valueId);
+        if (firstRender) Ui.countUp(t, value, fmt);
+        else t.setText(fmt.apply(value));
+        // TalkBack reads the whole tile as one thing: "12 min, Time saved".
+        ((View) t.getParent()).setContentDescription(getString(R.string.stat_read, fmt.apply(value), getString(labelId)));
+    }
+
+    private String minutes(int m) {
+        return m < 120 ? getString(R.string.time_min, Ui.number(m)) : getString(R.string.time_hr, Ui.number(m / 60));
+    }
+
+    // Days of blocking since the last pause, and how far that is to the next round number.
+    private void renderStreak() {
+        int days = State.streak(this);
+        View card = findViewById(R.id.streak_card);
+        card.setVisibility(days > 0 ? View.VISIBLE : View.GONE);
+        if (days == 0) return;
+        String label = getResources().getQuantityString(R.plurals.streak_label, days);
+        ((TextView) findViewById(R.id.streak_days)).setText(Ui.number(days));
+        ((TextView) findViewById(R.id.streak_label)).setText(label);
+        card.setContentDescription(getString(R.string.streak_read, days, label));
+        goal(R.id.streak_progress, R.id.streak_next, State.STREAK_GOALS, days, R.string.streak_top,
+            g -> getString(R.string.streak_next, g - days, g));
+    }
+
+    // Six circles, filled up to the all-time count, and a bar to the next one.
+    private void renderMilestones() {
+        int total = State.total(this);
+        for (int i = 0; i < BADGES.length; i++) {
+            TextView b = findViewById(BADGES[i]);
+            int step = State.MILESTONES[i];
+            boolean earned = total >= step;
+            b.setText(step >= 1000 ? getString(R.string.milestone_1k) : Ui.number(step));
+            b.setBackgroundResource(earned ? R.drawable.bg_badge : R.drawable.bg_badge_locked);
+            b.setBackgroundTintList(earned ? getColorStateList(R.color.badge_earned_bg) : null);
+            b.setTextColor(getColor(earned ? R.color.badge_earned_fg : R.color.badge_locked_fg));
+        }
+        findViewById(R.id.milestone_card).setContentDescription(
+            getString(R.string.milestone_read, State.level(total), State.MILESTONES.length));
+        goal(R.id.milestone_progress, R.id.milestone_next, State.MILESTONES, total, R.string.milestone_all,
+            g -> getResources().getQuantityString(R.plurals.milestone_next, g, Ui.number(g - total),
+                g >= 1000 ? getString(R.string.milestone_1k) : Ui.number(g)));
+    }
+
+    // Shared by the streak bar and the milestone bar: fill from the last step passed to the next one.
+    private void goal(int barId, int textId, int[] steps, int now, int doneText,
+                      java.util.function.IntFunction<String> nextText) {
+        ProgressBar bar = findViewById(barId);
+        TextView text = findViewById(textId);
+        int next = State.nextGoal(steps, now), last = State.lastGoal(steps, now);
+        int max = getResources().getInteger(R.integer.progress_max);
+        int to = next == 0 ? max : (int) ((long) (now - last) * max / (next - last));
+        if (next == 0) text.setText(doneText); else text.setText(nextText.apply(next));
+        if (firstRender) Ui.fill(bar, to); else bar.setProgress(to);
+    }
+
+    // One burst of paper the first time the screen opens after a milestone is passed.
+    private void celebrate() {
+        int level = State.level(State.total(this)), seen = State.seenLevel(this);
+        if (level == seen) return;
+        State.setSeenLevel(this, level);
+        if (level < seen) return; // the data was cleared: remember the lower level, do not celebrate
+        ((Confetti) findViewById(R.id.confetti)).burst();
+        cheerUntil = SystemClock.uptimeMillis() + Ui.ms(this, R.integer.motion_extra_long4) * 2L;
+        findViewById(R.id.hero).announceForAccessibility(
+            getString(R.string.celebrate, Ui.number(State.MILESTONES[level - 1])));
     }
 
     private String shareText() {

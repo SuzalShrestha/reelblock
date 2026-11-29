@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Three bars: the "last 7 days" card. Drawn for Reel Block. Tinted by the view. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/icon_md" android:height="@dimen/icon_md" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="@android:color/white" android:pathData="M3.5,14a2,2 0 0 1 4,0v5a2,2 0 0 1 -4,0z" />
+    <path android:fillColor="@android:color/white" android:pathData="M10,9a2,2 0 0 1 4,0v10a2,2 0 0 1 -4,0z" />
+    <path android:fillColor="@android:color/white" android:pathData="M16.5,5a2,2 0 0 1 4,0v14a2,2 0 0 1 -4,0z" />
+</vector>

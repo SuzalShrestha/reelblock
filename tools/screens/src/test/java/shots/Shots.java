@@ -75,6 +75,9 @@ public class Shots {
             String k = kv.substring(0, kv.indexOf('=')), val = kv.substring(kv.indexOf('=') + 1);
             SharedPreferences.Editor e = (k.startsWith("t.") ? st : se).edit(); k = k.substring(2);
             if (val.startsWith("now")) e.putLong(k, System.currentTimeMillis() + Long.parseLong(val.substring(3)) * 60000L);
+            // day-11 = the local day 11 days ago (State stores days, not times).
+            else if (val.startsWith("day")) { long n = System.currentTimeMillis();
+                e.putLong(k, (n + java.util.TimeZone.getDefault().getOffset(n)) / 86400000L + Long.parseLong(val.substring(3))); }
             else if (val.equals("true") || val.equals("false")) e.putBoolean(k, Boolean.parseBoolean(val));
             else if (val.endsWith("L")) e.putLong(k, Long.parseLong(val.substring(0, val.length() - 1)));
             else if (val.matches("-?\\d+")) e.putInt(k, Integer.parseInt(val));

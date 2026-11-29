@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Progress to the next milestone. Framework ProgressBar, M3 shape: a full-radius track and bar. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape>
+            <solid android:color="@color/progress_track" />
+            <corners android:radius="@dimen/radius_full" />
+            <size android:height="@dimen/progress_height" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape>
+                <solid android:color="@color/progress_fill" />
+                <corners android:radius="@dimen/radius_full" />
+                <size android:height="@dimen/progress_height" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

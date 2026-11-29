@@ -39,7 +39,7 @@ Instagram
 > - Instagram feed, Stories and DMs all still work
 > - No root, no modified Instagram, no account
 > - No permissions at all, not even internet, so it cannot send data anywhere
-> - About 980 lines of Java in 8 files. The part that acts on Instagram is 56 lines.
+> - About 1,360 lines of Java in 10 files. The part that acts on Instagram is 59 lines.
 >
 > It uses an accessibility service, which I know sounds scary. That is exactly why the source is
 > small and public. Before Android settings open, the app shows a "What Reel Block can see" screen
@@ -51,7 +51,7 @@ Instagram
 
 ## Hacker News (Show HN)
 
-**Title:** Show HN: Reel Block – an Android app that closes Instagram Reels (service is 56 lines)
+**Title:** Show HN: Reel Block – an Android app that closes Instagram Reels (service is 59 lines)
 
 > Instagram calls Reels "clips" internally. The full-screen viewer is one view with a stable ID
 > (`clips_viewer_view_pager`). Reel Block is an accessibility service that watches only the Instagram
